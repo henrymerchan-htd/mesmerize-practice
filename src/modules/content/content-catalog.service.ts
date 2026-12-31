@@ -9,7 +9,7 @@ export interface ContentItem {
   /** Video / 3D: where the screen loads media from (CDN, BioDigital). Article: text body. */
   url?: string;
   body?: string;
-  snomed: string[]; // tags used by recommendations later
+  snomed: string[]; // SNOMED content tags
 }
 
 /**

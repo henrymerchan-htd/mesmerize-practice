@@ -89,7 +89,6 @@ export class DeviceSessionsService {
       ds.endedAt = Date.now();
       ds.endReason = 'end-button';
       this.activeByDevice.delete(ds.deviceSerial);
-      // Step 7: queue the evidence note for this device session here
     }
     this.bump(ds);
     return ds;

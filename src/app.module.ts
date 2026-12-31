@@ -17,8 +17,6 @@ import { HealthModule } from './modules/health/health.module.js';
     AuthModule, // Step 3: PKCE, client assertion, JWKS. Step 4: /launch, /callback, session
     BffModule, // Steps 4-5: /api/* for the In-chart app, /app and /screen practice pages
     SessionsModule, // Step 5: device sessions, device API, WebSocket doorbell
-    // RecommendationsModule, // later: codes -> content
-    // TelemetryModule,       // Step 7: events + evidence note
   ],
   providers: [{ provide: APP_INTERCEPTOR, useClass: RequestLoggingInterceptor }],
 })

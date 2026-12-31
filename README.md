@@ -31,11 +31,9 @@ src/
       dto/minimal-context.dto.ts    the ONLY shapes that leave the gateway
     auth/                         Step 3: PKCE, client assertion, JWKS. Step 4: /launch, /callback, pre-auth + session stores, guard
     bff/                          Steps 4-5: /api/* for the In-chart app (session only), remote control, /app + /screen pages
-    recommendations/              later: codes -> content
     devices/                      Step 5: screen registry + device login (Basic serial:secret)
     content/                      Step 5: practice library (videos, articles, 3D)
     sessions/                     Step 5: device sessions (versions, If-Match), long-poll, WebSocket doorbell, device API
-    telemetry/                    Step 7 (planned): events, queue, evidence note, idempotent write-back
 test/app.e2e-spec.ts
 ```
 
@@ -91,6 +89,3 @@ If your browser drops the cookie on localhost (some Safari versions), set `SESSI
 7. Stop the server for a few seconds: the screen retries, then falls back to long-polling.
 
 Screens are defined in `.env` (`DEVICES=serial:room:secret,...`).
-
-## Next
-- Step 6: Postgres model (move sessions from memory to tables, tenant_id, row-level security).
