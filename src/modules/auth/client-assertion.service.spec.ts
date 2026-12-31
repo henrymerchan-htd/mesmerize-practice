@@ -1,16 +1,18 @@
 import { createLocalJWKSet, decodeProtectedHeader, jwtVerify } from 'jose';
-import { authConfig } from '../../config/configuration.js';
+import { authConfig, type AuthConfig } from '../../config/configuration.js';
 import { ClientAssertionService } from './client-assertion.service.js';
 import { SigningKeyService } from './signing-key.service.js';
 
 describe('ClientAssertionService', () => {
-  const config = {
+  // Start from the real defaults so new config fields don't break this test; override what matters here.
+  const config: AuthConfig = {
+    ...authConfig(),
     clientId: 'test-client',
     tokenUrl: 'https://auth.example.test/oauth2/v1/token',
     signingAlg: 'RS384',
     keyDir: '/nonexistent', // forces a temporary in-memory key
     assertionTtl: '5m',
-  } satisfies ReturnType<typeof authConfig>;
+  };
 
   let keys: SigningKeyService;
   let service: ClientAssertionService;
